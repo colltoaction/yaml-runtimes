@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+
+import sys
+
+try:
+    # Try importing as requested by user
+    from titi.computer.yaml import load
+except ImportError:
+    try:
+        # Fallback to direct import if titi.computer is not available
+        from computer.yaml import load
+    except ImportError:
+        try:
+             # Fallback to lib path
+             from lib.computer.yaml import load
+        except ImportError:
+             sys.stderr.write("Could not import titi.computer.yaml.load or computer.yaml.load\n")
+             sys.exit(1)
+
+# Read YAML from stdin
+yaml_content = sys.stdin.read()
+
+try:
+    # parse/load the YAML content
+    diagram = load(yaml_content)
+
+    # Write back the original content
+    sys.stdout.write(yaml_content)
+
+except Exception as e:
+    sys.stderr.write(f"Error parsing YAML: {e}\n")
+    sys.exit(1)

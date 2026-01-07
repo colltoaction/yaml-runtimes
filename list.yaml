@@ -273,6 +273,14 @@ libraries:
     source: https://github.com/chyh1990/yaml-rust/archive/refs/tags/0.4.4.zip
     tests: [event]
 
+  py-titi-widip:
+    <<: *python
+    name: titi/widip
+    homepage: https://github.com/colltoaction/widip
+    version: recursion-working
+    source: https://github.com/colltoaction/widip/archive/recursion-working.tar.gz
+    build-script: titi-widip-install.sh
+    tests: [yaml]
 formats:
   event: Event Stream
   json: JSON
